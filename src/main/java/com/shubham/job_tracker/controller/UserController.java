@@ -5,6 +5,7 @@ import com.shubham.job_tracker.dto.user.*;
 import com.shubham.job_tracker.exception.FailureException;
 import com.shubham.job_tracker.service.UserService;
 import com.shubham.job_tracker.utils.UserValidationUtils;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.web.csrf.CsrfToken;
@@ -63,5 +64,11 @@ public class UserController {
     @GetMapping("/csrf-token")
     public CsrfToken getCsrfToken(CsrfToken csrfToken) {
         return csrfToken;
+    }
+
+    @GetMapping("/session-check")
+    public String sessionCheck(HttpServletRequest request) {
+        return "Session exists: " +
+                (request.getSession(false) != null);
     }
 }
